@@ -1,8 +1,30 @@
+<div align="center">
+
+![Site Lens](https://capsule-render.vercel.app/api?type=rect&color=111111&height=150&section=header&text=Site%20Lens&fontSize=48&fontColor=f3f3f3&fontAlignY=50)
+
+**A closer look at the signals a website exposes.**
+
+[![Tests](https://github.com/Ryuki0x1/website-ai-visibility-grader/actions/workflows/tests.yml/badge.svg)](https://github.com/Ryuki0x1/website-ai-visibility-grader/actions) ![Python](https://img.shields.io/badge/Python-3.11%2B-333333?style=flat-square&logo=python&logoColor=white) ![Demo](https://img.shields.io/badge/Demo-fictional-333333?style=flat-square)
+
+[Live demo](https://site-lens-portfolio-demo.pages.dev/) · [Run locally](#run-the-local-demo) · [How it works](#how-it-works) · [AI agent prompt](#use-with-your-ai-agent)
+
+</div>
+
 # Site Lens — website and AI visibility grader
 
 Site Lens checks a page’s metadata, indexing directives, structured data syntax, and crawler rules. Each finding shows the evidence and what to review next.
 
 **[Explore the public fictional demo](https://site-lens-portfolio-demo.pages.dev/)** · Live URL checks are available only when running locally.
+
+### Inside a report
+
+The fictional report pairs page findings with the site's crawler rules. Each item includes the observed signal and a next step.
+
+![Fictional Site Lens report with page signals and crawler rules](https://raw.githubusercontent.com/Ryuki0x1/readme-screenshots/main/site-lens-report.png)
+
+Crawler access is presented per user agent, with its matching rule visible.
+
+![Fictional crawler rules by user agent](https://raw.githubusercontent.com/Ryuki0x1/readme-screenshots/main/site-lens-crawlers.png)
 
 ## Run the local demo
 
