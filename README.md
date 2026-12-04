@@ -16,7 +16,7 @@ Site Lens checks a page’s metadata, indexing directives, structured data synta
 
 **[Explore the public fictional demo](https://site-lens-portfolio-demo.pages.dev/)** · Live URL checks are available only when running locally.
 
-### Inside a report
+## Inside a report
 
 The fictional report pairs page findings with the site's crawler rules. Each item includes the observed signal and a next step.
 
