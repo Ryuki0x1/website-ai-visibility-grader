@@ -1,6 +1,6 @@
 <div align="center">
 
-![Site Lens](https://capsule-render.vercel.app/api?type=rect&color=111111&height=150&section=header&text=Site%20Lens&fontSize=48&fontColor=f3f3f3&fontAlignY=50)
+![Site Lens](https://capsule-render.vercel.app/api?type=waving&color=0:086D7C,100:6C43A0&height=190&section=header&text=Site%20Lens&fontSize=48&fontColor=ffffff&fontAlignY=38&animation=fadeIn)
 
 **A closer look at the signals a website exposes.**
 
@@ -73,3 +73,5 @@ Clone this repository, open it in your agent, and paste:
 ```text
 Help me set up and use https://github.com/Ryuki0x1/website-ai-visibility-grader for my goal: [describe your goal]. Read the README, scope, and repository instructions first. Check for Python 3.11 or newer, run the offline tests, start the server locally, and show me how to inspect the fictional report. Explain that the public demo is fictional and real URL checks run locally. Ask before checking a website I haven't specified, publishing a service, or changing infrastructure. Keep the server private and explain what was actually verified.
 ```
+
+![Decorative wave](https://capsule-render.vercel.app/api?type=waving&color=0:086D7C,100:6C43A0&height=90&section=footer)
