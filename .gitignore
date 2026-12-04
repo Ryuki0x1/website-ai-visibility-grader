@@ -1,0 +1,8 @@
+__pycache__/
+*.py[cod]
+.venv/
+.deploy-deps/
+public-demo/
+.env
+.env.*
+!.env.example
