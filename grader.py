@@ -42,7 +42,7 @@ def validate_target(url: str) -> tuple[str, int, str, list[str]]:
     try:
         parts = urlsplit(url)
         host = parts.hostname
-        port = parts.port or (443 if parts.scheme.lower() == 'https' else 80)
+        port = parts.port if parts.port is not None else (443 if parts.scheme.lower() == 'https' else 80)
         if parts.scheme.lower() not in ('http', 'https') or not host or parts.username is not None or parts.password is not None:
             raise ValueError()
         if '%' in host or host.endswith('.') or port not in (80, 443):

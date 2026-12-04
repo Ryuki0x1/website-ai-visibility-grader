@@ -105,7 +105,7 @@ class Handler(BaseHTTPRequestHandler):
             payload = json.loads(self.rfile.read(length))
             if not isinstance(payload, dict) or not isinstance(payload.get('url'), str):
                 raise ValueError()
-        except (ValueError, UnicodeDecodeError):
+        except (ValueError, UnicodeDecodeError, RecursionError):
             return self.respond(400, {'error': 'Enter a valid website URL.'})
         with LOCK:
             now = time.monotonic()

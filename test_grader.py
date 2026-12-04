@@ -29,6 +29,12 @@ class GraderTests(unittest.TestCase):
             with self.subTest(addresses=addresses), patch('grader.socket.getaddrinfo', return_value=fake), self.assertRaises(AuditError):
                 validate_target('https://example.com/')
 
+    def test_rejects_explicit_port_zero_before_dns(self):
+        with patch('grader.socket.getaddrinfo') as resolve:
+            with self.assertRaises(AuditError):
+                validate_target('https://example.com:0/')
+        resolve.assert_not_called()
+
     def test_dns_address_is_returned_for_pinned_transport(self):
         fake = [(socket.AF_INET, socket.SOCK_STREAM, 6, '', ('8.8.8.8', 443))]
         with patch('grader.socket.getaddrinfo', return_value=fake):
@@ -159,6 +165,17 @@ class AppTests(unittest.TestCase):
         status, _ = self.request('POST', '/api/audit', body, {'Content-Type': 'application/json', 'Origin': 'https://attacker.example'})
         self.assertEqual(status, 403)
         status, _ = self.request('POST', '/api/audit', body, {'Content-Type': 'application/json', 'Origin': f'http://127.0.0.1:{self.server.server_port}'})
+        self.assertEqual(status, 400)
+
+    def test_host_size_and_malformed_json_rejected(self):
+        status, _ = self.request('GET', '/', headers={'Host': 'attacker.example'})
+        self.assertEqual(status, 403)
+        headers = {'Content-Type': 'application/json', 'Origin': f'http://127.0.0.1:{self.server.server_port}'}
+        status, _ = self.request('POST', '/api/audit', b'x' * 4097, headers)
+        self.assertEqual(status, 400)
+        # json.loads can hit the runtime recursion limit even below the size cap.
+        with patch('server.json.loads', side_effect=RecursionError):
+            status, _ = self.request('POST', '/api/audit', b'[]', headers)
         self.assertEqual(status, 400)
 
     def test_successful_submission_route(self):

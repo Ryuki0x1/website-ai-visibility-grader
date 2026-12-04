@@ -26,6 +26,8 @@ On Windows, if Python is not on your PATH, run `powershell -ExecutionPolicy Bypa
 
 Run the offline tests with `python -m unittest -v`. On 4 December 2026, a read-only check of the owner's public Neelakanta Labs homepage returned HTTP 200 with eight page findings and four crawler signals. That is one observed run, not proof that other sites or every network path will work.
 
+The owner confirmed that Windows Narrator announced the sample button and report. Keyboard navigation, focus and a narrow-screen layout were also checked; this is a targeted accessibility check, not a full accessibility certification. On 4 December 2026 the local browser-to-report flow was tested against the owner's public homepage. Offline safety tests cover private addresses, mixed DNS, rejected redirects, local origin checks and partial responses.
+
 ## How it works
 
 ```mermaid
