@@ -6,7 +6,7 @@
 
 [![Tests](https://github.com/Ryuki0x1/website-ai-visibility-grader/actions/workflows/tests.yml/badge.svg)](https://github.com/Ryuki0x1/website-ai-visibility-grader/actions) ![Python](https://img.shields.io/badge/Python-3.11%2B-333333?style=flat-square&logo=python&logoColor=white) ![Demo](https://img.shields.io/badge/Demo-fictional-333333?style=flat-square)
 
-[Live demo](https://site-lens-portfolio-demo.pages.dev/) · [Run locally](#run-the-local-demo) · [How it works](#how-it-works) · [AI agent prompt](#use-with-your-ai-agent)
+[Live demo](https://site-lens-portfolio-demo.pages.dev/) · [Run locally](#run-the-local-demo) · [How it works](#how-it-works)
 
 </div>
 
@@ -36,7 +36,7 @@ python server.py
 
 Open `http://127.0.0.1:8765`. Select **Explore a fictional report** to explore a report without any external request. The URL form checks one public HTTP(S) page and its `robots.txt`; submitted URLs are not saved by this app. Press Ctrl+C in the terminal to stop the server.
 
-On Windows, if Python is not on your PATH, run `powershell -ExecutionPolicy Bypass -File .\run-local.ps1` from this folder. The launcher uses Python on PATH or, if available, the Codex desktop bundled Python. Add `-Test` to run the offline tests. The bundled runtime is owned by Codex and may change with app updates; a separate Python 3.11+ installation also works.
+On Windows, if Python is not on your PATH, run `powershell -ExecutionPolicy Bypass -File .\run-local.ps1` from this folder. The launcher uses an installed Python interpreter. Add `-Test` to run the offline tests.
 
 ## Verification
 
@@ -65,13 +65,3 @@ The robots parser supports a conservative subset of plain prefix rules, includin
 Run `python build_demo.py` and serve `public-demo/` with a static host. This build includes the sample report and no URL input or audit endpoint.
 
 The live checker is a loopback development prototype. A hosted checker would need separate egress and abuse controls and accessibility verification. The report describes observed signals. Actual indexing, crawler visits, and AI recommendations require separate evidence. See [SCOPE.md](SCOPE.md) for supported checks and limitations.
-
-## Use with your AI agent
-
-Clone this repository, open it in your agent, and paste:
-
-```text
-Help me set up and use https://github.com/Ryuki0x1/website-ai-visibility-grader for my goal: [describe your goal]. Read the README, scope, and repository instructions first. Check for Python 3.11 or newer, run the offline tests, start the server locally, and show me how to inspect the fictional report. Explain that the public demo is fictional and real URL checks run locally. Ask before checking a website I haven't specified, publishing a service, or changing infrastructure. Keep the server private and explain what was actually verified.
-```
-
-![Decorative wave](https://capsule-render.vercel.app/api?type=waving&color=0:086D7C,100:6C43A0&height=90&section=footer)
